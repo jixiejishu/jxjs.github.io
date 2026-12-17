@@ -34,6 +34,7 @@ cloudfire
 手机版64位：（手机首选: mobile-arm64_v8a.apk     ； 手机版32位 mobile-armeabi_v7a.apk      
 
 ### 2.1.1影视（fongmi）  
+
 基于  CatVod项目（已经删库）  
 [https://github.com/CatVodTVOfficial/CatVodTVJarLoader  ](https://github.com/CatVodTVOfficial/CatVodTVJarLoader   "TVBoxOSC官方")  
 项目地址  
@@ -41,14 +42,9 @@ cloudfire
 软件下载地址（另外的仓库）  
 [https://github.com/FongMi/Release](https://github.com/FongMi/Release  "影视官方")  
 
-电视版32位（电视首选）armeabi_v7a.apk     
-[https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/leanback-armeabi_v7a.apk  ](https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/leanback-armeabi_v7a.apk   电视版32位（电视首选）")  
-电视版64位   leanback-arm64_v8a.apk  
-[https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/leanback-arm64_v8a.apk  ](https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/leanback-arm64_v8a.apk    "电视版64位")  
-手机版  64位（手机首选） mobile-arm64_v8a.apk   
-[https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/mobile-arm64_v8a.apk    ](https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/mobile-arm64_v8a.apk     "手机版  64位（手机首选）")  
-手机版  32位    mobile-armeabi_v7a.apk  
-[https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/mobile-armeabi_v7a.apk      ](https://gh-proxy.org/https://github.com/FongMi/Release/raw/refs/heads/fongmi/apk/mobile-armeabi_v7a.apk      "手机版 32位")  
+模块下载地址  
+[https://github.com/FongMi/Release/releases/tag/module](https://github.com/FongMi/Release/releases/tag/module  "影视官方")  
+安装/更新软件后需要到设置-模块里面下载/更新模块  
 
 
 
