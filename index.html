@@ -285,7 +285,10 @@ background: #fff;
 .link-row:hover {
 background: #f8faff;
 border-color: rgba(79,70,229,0.2);
-transform: translateX(4px);
+}
+/* hover 位移/反色仅在支持悬停的设备（鼠标）生效，避免触屏“粘住” */
+@media (hover: hover) {
+.link-row:hover { transform: translateX(4px); }
 }
 .link-row:focus-visible {
 border-color: var(--accent-blue);
@@ -1024,19 +1027,78 @@ body { padding: 14px 10px 100px; max-width: 100%; }
 .search-box { padding: 11px 14px 11px 40px; font-size: 14px; border-radius: 10px; }
 .search-icon { left: 13px; font-size: 15px; }
 .collapse-card { margin-bottom: 10px; border-radius: var(--radius-md); }
-.card-head { padding: 12px 14px; min-height: 48px; }
-.card-head h2 { font-size: 14px; gap: 8px; }
-.card-head h2 .icon-wrap { width: 26px; height: 26px; font-size: 13px; border-radius: 6px; }
-.card-head .arrow { width: 22px; height: 22px; font-size: 11px; }
-.collapse-card.open .card-body { padding: 8px 12px 12px; }
-.tip-block { font-size: 11px; padding: 4px 10px; margin: 6px 0 4px; }
-.link-row { padding: 9px 8px; gap: 6px; margin: 2px 0; border-radius: 8px; }
-.link-text { min-width: 100px; font-size: 12px; line-height: 1.4; }
-.link-text.no-link { font-size: 11px; }
-.tag { font-size: 9px; padding: 2px 6px; border-radius: 99px; }
-.copy-btn { padding: 4px 8px; font-size: 10px; min-height: 32px; min-width: 50px; border-radius: 6px; }
-.toolbar { gap: 6px; margin-bottom: 12px; justify-content: center; }
-.tool-btn { padding: 6px 12px; font-size: 11px; min-height: 34px; flex: 1; max-width: 120px; border-radius: 8px; }
+.card-head { padding: 14px 14px; min-height: 56px; }
+.card-head h2 { font-size: 15px; gap: 9px; }
+.card-head h2 .icon-wrap { width: 30px; height: 30px; font-size: 15px; border-radius: 7px; }
+.card-head .arrow { width: 30px; height: 30px; font-size: 13px; }
+.collapse-card.open .card-body { padding: 10px 12px 14px; }
+.tip-block { font-size: 11.5px; padding: 6px 10px; margin: 8px 0 6px; }
+/* ===== 触屏优化：链接行改为大间距竖排卡片，拇指好点、不误触 ===== */
+.link-row {
+padding: 14px 14px;
+gap: 12px;
+margin: 10px 0;
+border-radius: 14px;
+flex-direction: column;
+align-items: stretch;
+min-height: 0;
+background: #fff;
+border: 1px solid var(--border-color);
+}
+/* 顶部：标签独占一行，加大，清晰可辨 */
+.link-row .tag {
+align-self: flex-start;
+font-size: 12px;
+padding: 5px 12px;
+border-radius: 99px;
+}
+/* 链接文字：整块做成大号可点区域（≥48px 高），点哪都能跳转 */
+.link-text {
+min-width: 0;
+width: 100%;
+font-size: 15px;
+line-height: 1.5;
+padding: 0;
+}
+.link-text a {
+display: flex !important;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+width: 100%;
+min-height: 48px;
+padding: 10px 14px !important;
+background: #f8faff;
+border: 1px solid #e2e8f0;
+border-radius: 10px;
+font-size: 14px;
+word-break: break-all;
+}
+.link-text a:active { background: #eef2ff; }
+/* 触屏无 hover，链接箭头常显在右侧，明确提示可跳转 */
+.link-text a::after { opacity: 0.55; font-size: 15px; flex-shrink: 0; }
+/* 纯文本地址：同样做成大号块，长按可复制 */
+.link-text.no-link {
+font-size: 13px;
+padding: 12px 14px;
+background: #f1f5f9;
+border-radius: 10px;
+min-height: 48px;
+display: flex;
+align-items: center;
+}
+/* 复制按钮：整行宽度、大号醒目触摸目标，拇指一按即中 */
+.copy-btn {
+padding: 12px 16px;
+font-size: 14px;
+min-height: 48px;
+min-width: 0;
+width: 100%;
+border-radius: 10px;
+}
+.tag { font-size: 12px; padding: 4px 10px; border-radius: 99px; }
+.toolbar { gap: 8px; margin-bottom: 12px; justify-content: center; }
+.tool-btn { padding: 8px 14px; font-size: 12px; min-height: 42px; flex: 1; max-width: 140px; border-radius: 8px; }
 .no-result { padding: 30px 16px; font-size: 14px; }
 .toast { font-size: 13px; padding: 10px 20px; border-radius: 10px; }
 .back-to-top { bottom: 80px; right: 14px; width: 40px; height: 40px; font-size: 16px; }
@@ -1141,6 +1203,23 @@ outline-offset: 2px;
 .music-player .ctrl-btn { width: 48px; height: 48px; }
 .music-player .ctrl-btn.play-btn { width: 56px; height: 56px; }
 .link-row { min-height: 50px; }
+/* 触屏（手机/平板）：链接行竖排，按钮整行大号，拇指易操作 */
+@media (max-width: 900px) {
+.link-row {
+flex-direction: column;
+align-items: stretch;
+min-height: 0;
+padding: 12px;
+gap: 8px;
+}
+.link-row .tag { align-self: flex-start; }
+.link-text { min-width: 0; width: 100%; font-size: 14px; line-height: 1.6; }
+.link-text a::after { opacity: 0.5; }
+.copy-btn { width: 100%; min-width: 0; min-height: 44px; font-size: 13px; }
+/* 触屏无 hover：取消位移抖动，避免误触时画面跳动 */
+.link-row:hover { transform: none; }
+.copy-btn:hover { transform: none; }
+}
 }
 /* TV 设备专属增强 */
 .device-tv,
